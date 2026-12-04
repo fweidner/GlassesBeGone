@@ -86,7 +86,12 @@ const base = import.meta.env.BASE_URL;
     height: 65vh;
     min-height: 360px;
     width: 100%;
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin: 1.25rem 0 0.5rem;
+    /* Own stacking context so Leaflet controls stay below the sticky header */
+    position: relative;
+    z-index: 0;
   }
 </style>

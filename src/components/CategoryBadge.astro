@@ -5,15 +5,15 @@ interface Props {
 
 const { category } = Astro.props;
 
-const colors: Record<string, string> = {
-  business: '#db2777',
-  authority: '#4f46e5',
-  education: '#059669',
-  event: '#c2410c',
-  region: '#0891b2',
+const colors: Record<string, { bg: string; fg: string }> = {
+  business: { bg: '#fde4ef', fg: '#9d174d' },
+  authority: { bg: '#e6e8ff', fg: '#3730a3' },
+  education: { bg: '#dcf5e8', fg: '#065f46' },
+  event: { bg: '#ffead9', fg: '#9a3412' },
+  region: { bg: '#d9f3f8', fg: '#155e75' },
 };
 
-const color = colors[category] ?? '#6b7280';
+const { bg, fg } = colors[category] ?? { bg: '#eef0f3', fg: '#4b5563' };
 ---
 
-<span class="badge" style={`background:${color}`}>{category}</span>
+<span class="badge" style={`background:${bg};color:${fg}`}>{category}</span>
