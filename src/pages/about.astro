@@ -12,18 +12,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     spaces where recording isn't expected or welcome.
   </p>
 
+  <h2>Who runs this</h2>
+  <p>
+    SmartglassesBanned is a personal side project by
+    <a href="https://florianweidner.de">Florian Weidner</a>. It is not university business:
+    the project is not affiliated with, endorsed by, or run on behalf of my employer or any
+    university, and the views and content here are my own.
+  </p>
+
   <h2>How entries are added</h2>
   <p>
     Every entry on this site is a Markdown file in the
     <code>src/content/bans/</code> directory of this project's git repository, each backed by
-    a real news article. There's no automated scraping or user-submission form — entries are
-    added manually, one file per ban, and reviewed like any other code change before merging.
+    a real news article. Once a day, news articles about smart glasses bans are collected
+    automatically via the <a href="https://gnews.io">GNews.io</a> API. I review these results
+    manually, and for relevant ones a ban entry is drafted with the help of a large language
+    model (LLM). I then check every drafted entry against its source article before it is
+    published. Suggestions from visitors come in through GitHub issues (see below) and are
+    reviewed the same way. There is one file per ban.
   </p>
 
   <h2>Contributing</h2>
   <p>
-    Found a smart glasses ban that's missing? Add a new Markdown file to
-    <code>src/content/bans/</code> following the format of the existing entries (name,
-    category, coordinates, source URL, and a short summary), then open a pull request.
+    Found a smart glasses ban that's missing? Please
+    <a href="https://github.com/fweidner/GlassesBeGone/issues">open a GitHub issue</a> with a
+    link to a news article or official source. If you're comfortable with git, you can also
+    add a new Markdown file to <code>src/content/bans/</code> following the format of the
+    existing entries (name, category, coordinates, source URL, and a short summary), then
+    open a pull request.
   </p>
 </BaseLayout>
