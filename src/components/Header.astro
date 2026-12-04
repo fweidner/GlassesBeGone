@@ -16,13 +16,18 @@ const base = import.meta.env.BASE_URL;
 
 <style>
   .site-header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
   }
 
   nav {
     max-width: 960px;
     margin: 0 auto;
-    padding: 1rem;
+    padding: 0.8rem 1rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -32,22 +37,28 @@ const base = import.meta.env.BASE_URL;
 
   .brand {
     font-weight: 700;
+    font-size: 1.1rem;
     text-decoration: none;
-    color: var(--fg);
+    color: var(--accent-strong);
   }
 
   .links {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.25rem;
   }
 
   .links a {
     text-decoration: none;
     color: var(--fg);
     font-size: 0.95rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
   }
 
   .links a:hover {
-    color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
   }
 </style>

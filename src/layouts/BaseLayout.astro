@@ -29,24 +29,19 @@ const { title, description = 'A map and archive of real-world smart glasses bans
 
 <style is:global>
   :root {
-    color-scheme: light dark;
-    --bg: #ffffff;
-    --fg: #1a1a1a;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-    --accent: #2563eb;
-    --card-bg: #f9fafb;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111214;
-      --fg: #f2f2f2;
-      --muted: #9ca3af;
-      --border: #2a2b2f;
-      --accent: #60a5fa;
-      --card-bg: #1a1b1e;
-    }
+    color-scheme: light;
+    --bg: #fbf8f3;
+    --surface: #ffffff;
+    --fg: #2b2d42;
+    --muted: #6b7083;
+    --border: #ece6dc;
+    --accent: #2a9d8f;
+    --accent-strong: #21867a;
+    --accent-soft: #e3f4f1;
+    --card-bg: #ffffff;
+    --shadow: 0 1px 2px rgba(43, 45, 66, 0.04), 0 4px 14px rgba(43, 45, 66, 0.06);
+    --shadow-hover: 0 2px 4px rgba(43, 45, 66, 0.05), 0 10px 24px rgba(43, 45, 66, 0.1);
+    --radius: 14px;
   }
 
   * {
@@ -58,53 +53,108 @@ const { title, description = 'A map and archive of real-world smart glasses bans
     background: var(--bg);
     color: var(--fg);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.5;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
   }
 
   main {
+    flex: 1;
+    width: 100%;
     max-width: 960px;
     margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
+    padding: 2rem 1rem 3rem;
   }
 
   a {
-    color: var(--accent);
+    color: var(--accent-strong);
+    text-decoration-color: rgba(42, 157, 143, 0.35);
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
   h1 {
-    font-size: 1.9rem;
-    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 2.5rem;
+  }
+
+  .address,
+  .date {
+    color: var(--muted);
+  }
+
+  label {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-right: 0.5rem;
+  }
+
+  select {
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--fg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+
+  select:focus-visible,
+  a:focus-visible {
+    outline: 3px solid rgba(42, 157, 143, 0.4);
+    outline-offset: 2px;
   }
 
   .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     align-items: start;
-    gap: 1rem;
-    margin-top: 1rem;
+    gap: 1.1rem;
+    margin-top: 1.25rem;
   }
 
   .entry-card {
     display: block;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1rem;
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
     background: var(--card-bg);
+    box-shadow: var(--shadow);
     text-decoration: none;
     color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
 
   .entry-card:hover {
-    border-color: var(--accent);
+    border-color: rgba(42, 157, 143, 0.45);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
   }
 
   .entry-card h3 {
-    margin: 0.4rem 0 0.2rem;
+    margin: 0.55rem 0 0.2rem;
     font-size: 1.05rem;
   }
 
   .entry-card .address {
-    color: var(--muted);
     font-size: 0.85rem;
     margin: 0;
   }
@@ -114,9 +164,17 @@ const { title, description = 'A map and archive of real-world smart glasses bans
     font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-    padding: 0.15rem 0.5rem;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.6rem;
     border-radius: 999px;
-    color: white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .entry-card {
+      transition: none;
+    }
+    .entry-card:hover {
+      transform: none;
+    }
   }
 </style>
