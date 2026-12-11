@@ -72,3 +72,40 @@ Run workflow** — useful after adding a new entry without any other code change
 Add a Markdown file to `src/content/bans/` (see the format described in `Readme.md`),
 commit, and push to `main` — the site rebuilds and redeploys automatically. No extra
 steps needed.
+
+## Syncing bans from a private repo
+
+`.github/workflows/sync-bans.yml` is a manual workflow that copies ban `.md` files from
+a private GitHub repository into `src/content/bans/`, checks that the site still builds
+(so every entry passes the schema in `src/content/config.ts`), and opens a pull request.
+It never pushes to `main` itself; merging the PR triggers the normal deploy.
+
+### One-time setup
+
+1. **Create a token that can read the private repo.** On GitHub: **Settings → Developer
+   settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - Repository access: *Only select repositories* → pick the private bans repo.
+   - Permissions: **Contents: Read-only** (nothing else).
+   - Give it an expiry date; you'll need to renew it.
+2. **Store it as a secret in this repo:** **Settings → Secrets and variables → Actions →
+   New repository secret**, name `BANS_REPO_TOKEN`, paste the token.
+3. **Let Actions open PRs:** **Settings → Actions → General → Workflow permissions**,
+   tick *Allow GitHub Actions to create and approve pull requests*.
+
+### Running it
+
+**Actions → Sync bans from private repo → Run workflow**, then fill in:
+
+| Input | Meaning | Default |
+| --- | --- | --- |
+| `source_repo` | Private repo, `owner/name` | — |
+| `source_ref` | Branch, tag or commit to read | `main` |
+| `source_path` | Folder holding the `.md` files (top level only) | `bans` |
+| `overwrite` | Replace files that already exist here | off |
+
+Files are matched by filename. With `overwrite` off, only new files are added. Files
+deleted in the private repo are **not** deleted here. If nothing changed, no PR is opened.
+
+Note: the PR (title, body, commit message) names the source repo. If this repo is
+public, that name becomes public too, and so does everything in the synced files —
+check them for personal data (e.g. names of private individuals) before merging.
