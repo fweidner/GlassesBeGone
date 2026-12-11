@@ -75,22 +75,35 @@ steps needed.
 
 ## Syncing bans from a private repo
 
-`.github/workflows/sync-bans.yml` is a manual workflow that copies ban `.md` files from
-a private GitHub repository into `src/content/bans/`, checks that the site still builds
-(so every entry passes the schema in `src/content/config.ts`), and opens a pull request.
-It never pushes to `main` itself; merging the PR triggers the normal deploy.
+`.github/workflows/sync-bans.yml` is a manual workflow that **moves** ban `.md` files from
+a private GitHub repository into this one. In order, it:
+
+1. copies the files into `src/content/bans/`,
+2. sets "Last updated:" on the homepage (`src/pages/index.astro`) to today's date (UTC),
+3. checks that the site still builds (so every entry passes the schema in
+   `src/content/config.ts`),
+4. opens a pull request,
+5. deletes the synced files from the private repo, in one commit on the source branch.
+
+It never pushes to `main` itself; merging the PR triggers the normal deploy. If any step
+fails, the later steps don't run, so nothing is deleted from the private repo unless the
+PR was opened.
 
 ### One-time setup
 
-1. **Create a token that can read the private repo.** On GitHub: **Settings → Developer
+1. **Create a token for the private repo.** On GitHub: **Settings → Developer
    settings → Personal access tokens → Fine-grained tokens → Generate new token**.
    - Repository access: *Only select repositories* → pick the private bans repo.
-   - Permissions: **Contents: Read-only** (nothing else).
+   - Permissions: **Contents: Read and write** (needed to delete the moved files;
+     *Read-only* is enough if you always run with `delete_from_source` off).
    - Give it an expiry date; you'll need to renew it.
 2. **Store it as a secret in this repo:** **Settings → Secrets and variables → Actions →
    New repository secret**, name `BANS_REPO_TOKEN`, paste the token.
 3. **Let Actions open PRs:** **Settings → Actions → General → Workflow permissions**,
    tick *Allow GitHub Actions to create and approve pull requests*.
+
+If the source branch is protected against direct pushes, the delete step fails; the PR
+is still opened, and you can delete the files by hand.
 
 ### Running it
 
@@ -99,12 +112,21 @@ It never pushes to `main` itself; merging the PR triggers the normal deploy.
 | Input | Meaning | Default |
 | --- | --- | --- |
 | `source_repo` | Private repo, `owner/name` | — |
-| `source_ref` | Branch, tag or commit to read | `main` |
+| `source_branch` | Branch to read from and delete from | `main` |
 | `source_path` | Folder holding the `.md` files (top level only) | `bans` |
-| `overwrite` | Replace files that already exist here | off |
+| `overwrite` | Replace files that already exist here with the private version | off |
+| `delete_from_source` | Delete synced files from the private repo afterwards | on |
 
-Files are matched by filename. With `overwrite` off, only new files are added. Files
-deleted in the private repo are **not** deleted here. If nothing changed, no PR is opened.
+Files are matched by filename. A file is deleted from the private repo only when its
+exact content is now in this repo: new files, files replaced with `overwrite` on, and
+files that were already here unchanged. A file that differs from the copy here while
+`overwrite` is off stays in the private repo (the run log shows a warning for it).
+Other file types and subfolders are ignored and never deleted. If nothing changed, no PR
+is opened and "Last updated" is left alone.
+
+**After a run, the PR branch is the only copy of the new entries.** If you close the PR
+without merging, keep its branch, or restore the files from the private repo's history
+(the delete commit is titled "Remove N ban file(s) moved to …").
 
 Note: the PR (title, body, commit message) names the source repo. If this repo is
 public, that name becomes public too, and so does everything in the synced files —
